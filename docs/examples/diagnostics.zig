@@ -1,4 +1,5 @@
 const std = @import("std");
+
 const json5 = @import("json5");
 
 test "a bad document comes back with its position" {

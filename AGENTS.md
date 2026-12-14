@@ -21,15 +21,16 @@ exempt from ziglint; `THIRD_PARTY.md` records the changes and `LICENSE-ZIG`
 carries the terms.
 
 An enum converts to and from its backing integer with `@backingInt` and
-`@fromBackingInt`; `zig fmt` migrates the older `@intFromEnum` and
-`@enumFromInt` spellings to those. The `**` array-repeat operator is gone.
+`@fromBackingInt`; `ziglint fmt` runs `zig fmt` and adds the import pass, and
+it migrates the older `@intFromEnum` and `@enumFromInt` spellings to those. The
+`**` array-repeat operator is gone.
 
 ## Rules
 
-- Lint with `ziglint-0-17`, not `ziglint`: the wrapper points ziglint at the 0.17 std, the minimum supported, so the deprecation rule checks against the API surface the package promises.
+- Lint with `ziglint`, which the 0.17 shell provides: its deprecation rule reads the std `zig env` names, so it targets the 0.17 std this repo supports and a deprecation a newer std carries cannot fire.
 - Commit messages are one line, `area: summary`, and every commit is signed. Do not rewrite pushed history.
 - Gate commands on their exit codes, and claim only what you ran.
-- Format with `zig fmt` and lint with `ziglint`. `just fmt` and `just lint` run both.
+- Format with `ziglint fmt`; lint with `ziglint`. `just fmt` and `just lint` run both.
 - This repo's GitHub settings come from `baskingspot/.github`, with `just settings`. Do not change them by hand.
 - To graduate the project, follow the `baskingspot-new-repo` skill: logos, a real README, and the audit passing.
 

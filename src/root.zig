@@ -20,25 +20,27 @@
 //! produced.
 
 const std = @import("std");
-const testing = std.testing;
-const Allocator = std.mem.Allocator;
 const ArenaAllocator = std.heap.ArenaAllocator;
 const Io = std.Io;
-/// A JSON5 value. It is `std.json.Value`, so the tags, the object map, and
-/// the array are the ones in `std.json`.
-pub const Value = std.json.Value;
+const Allocator = std.mem.Allocator;
+const testing = std.testing;
+
+const Parser = @import("Parser.zig");
+
 /// An array of values, the `std.json` one.
 pub const Array = std.json.Array;
 /// An object's member map, the `std.json` one. Member order is insertion
 /// order, and a repeated name keeps its first position.
 pub const ObjectMap = std.json.ObjectMap;
+/// A JSON5 value. It is `std.json.Value`, so the tags, the object map, and
+/// the array are the ones in `std.json`.
+pub const Value = std.json.Value;
 
 /// Where a parse failed: the bytes, the position, and a message. The caller
 /// owns this struct and passes it in `ParseOptions`.
 pub const Diagnostics = @import("Diagnostics.zig");
 /// Byte offsets into the source: the first offending byte and one past the last.
 pub const Span = Diagnostics.Span;
-const Parser = @import("Parser.zig");
 /// Writes a `std.json.Value` as strict JSON. See `Stringify.Options`.
 pub const Stringify = @import("Stringify.zig");
 

@@ -12,6 +12,7 @@
 
 const std = @import("std");
 const testing = std.testing;
+
 const json5 = @import("json5");
 
 const corpus = "test/json5-tests";

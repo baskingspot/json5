@@ -4,8 +4,8 @@
 
 const std = @import("std");
 
-pub const read_value = @import("read_value.zig");
 pub const diagnostics = @import("diagnostics.zig");
+pub const read_value = @import("read_value.zig");
 pub const typed_config = @import("typed_config.zig");
 pub const write_json = @import("write_json.zig");
 pub const write_protocol = @import("write_protocol.zig");

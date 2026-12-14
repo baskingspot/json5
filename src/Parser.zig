@@ -7,17 +7,16 @@
 //! returns.
 
 const std = @import("std");
-const math = std.math;
-const mem = std.mem;
-const Allocator = std.mem.Allocator;
 const ArrayList = std.ArrayList;
-
-const Diagnostics = @import("Diagnostics.zig");
-const Span = Diagnostics.Span;
-
 const Array = std.json.Array;
 const ObjectMap = std.json.ObjectMap;
 const Value = std.json.Value;
+const math = std.math;
+const mem = std.mem;
+const Allocator = std.mem.Allocator;
+
+const Diagnostics = @import("Diagnostics.zig");
+const Span = Diagnostics.Span;
 
 const Parser = @This();
 
