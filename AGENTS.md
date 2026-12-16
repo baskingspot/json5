@@ -8,7 +8,7 @@ JSON5 in Zig: unquoted keys, single quotes, hex numbers, NaN, and comments. v0.1
 
 ## Environment
 
-Zig 0.17, the current stable. The flake is the tool contract, from `baskingspot/nix`: `nix develop` provides `ziglint` and the base tools, and nothing comes from the system PATH. The justfile is the command interface: `just test`, `just check`, `just lint`, `just ci`. CI runs `just ci`. Run `just fmt` before you commit.
+Zig 0.17, the current stable. The flake is the tool contract, from `baskingspot/nix`: direnv loads the dev shell from `.envrc`, which provides `ziglint` and the base tools. Nothing comes from the system PATH. The shell is already in it, so run commands directly. For another directory's dev shell, use `direnv exec <dir> <command>`. The justfile is the command interface: `just test`, `just check`, `just lint`, `just ci`. CI runs `just ci`. Run `just fmt` before you commit.
 
 The guide is `docs/content/_index.md` on the baskingspot docs theme. `just doc` builds the site into `zig-out/site/json5/`, `just guide` serves it with live reload, and the API reference comes from docgen over `src/root.zig`. The guide's code blocks are files in `docs/examples/`, embedded with `load_data` and compiled by `just test`, so a block in the guide cannot drift from code that builds. Add an example there, not inline.
 

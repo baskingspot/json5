@@ -69,7 +69,7 @@ exe.root_module.addImport("json5", json5.module("json5"));
 just ci
 ```
 
-`nix develop` provides the toolchain and the site tools. `just` lists the recipes, and `just ci` runs what CI runs: the unit tests, the `json5-tests` corpus, lint, and the site build. `just guide` serves the guide with live reload, and `just doc` builds the whole site into `zig-out/site/json5/`.
+Direnv loads the dev shell from `.envrc`, which provides the toolchain and the site tools. `just` lists the recipes, and `just ci` runs what CI runs: the unit tests, the `json5-tests` corpus, lint, and the site build. `just guide` serves the guide with live reload, and `just doc` builds the whole site into `zig-out/site/json5/`.
 
 The corpus is the vendored `test/json5-tests/` tree; `test/corpus.zig` says what each extension must do. `just test` runs it with the unit tests.
 
